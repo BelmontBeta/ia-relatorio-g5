@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Histórico de uso de IA</title>
+
+  <link rel="icon" href="/assets/inteligencia-artificial.ico" type="image/x-icon">
+  <link rel="stylesheet" href="./css/global.css">
+  <link rel="stylesheet" href="./css/dados.css">
+</head>
+
+<body>
+  <main class="page-shell">
+
+    <header class="data-header">
+      <div class="data-title">
+        <span class="eyebrow">Analytics / IA</span>
+
+        <h1>Histórico de uso de IA</h1>
+
+        <p class="subtitle">
+          Visualize todos os registros de uso de inteligência artificial
+          realizados pelos usuários do sistema.
+        </p>
+      </div>
+
+      <div class="data-actions">
+        <a
+          id="formLink"
+          class="secondary-button hidden"
+          href="formulario.html"
+        >
+          ← Voltar ao formulário
+        </a>
+
+        <button
+          id="downloadPdfButton"
+          class="pdf-button"
+          type="button"
+        >
+          <span class="pdf-icon">↓</span>
+          <span>Baixar relatório PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <article class="stat-card glass-card">
+        <span>Total de relatórios</span>
+        <strong id="totalReports">0</strong>
+      </article>
+
+      <article class="stat-card glass-card">
+        <span>Ferramentas únicas</span>
+        <strong id="totalTools">0</strong>
+      </article>
+
+      <article class="stat-card glass-card">
+        <span>Última atualização</span>
+        <strong id="lastUpdate">—</strong>
+      </article>
+    </section>
+
+    <section class="filters-card glass-card">
+      <div class="section-heading">
+        <span class="section-number">01</span>
+        <h2>Filtros de pesquisa</h2>
+      </div>
+
+      <div class="filters">
+        <div class="field-group">
+          <label for="searchInput">Pesquisar</label>
+
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Buscar por ferramenta, responsável ou propósito..."
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="qualityFilter">Qualidade do resultado</label>
+
+          <select id="qualityFilter">
+            <option value="">Todas as qualidades</option>
+            <option value="Excelente">Excelente</option>
+            <option value="Boa">Boa</option>
+            <option value="Regular">Regular</option>
+            <option value="Ruim">Ruim</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div id="loadingState" class="state-box visible">
+      Carregando registros...
+    </div>
+
+    <div id="errorState" class="state-box error-state"></div>
+
+    <div id="emptyState" class="state-box">
+      Nenhum registro encontrado.
+    </div>
+
+    <section id="reportsGrid" class="reports-grid"></section>
+
+    <footer class="page-footer">Desenvolvido por Caio Belmont</footer>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.1/jspdf.plugin.autotable.min.js"></script>
+
+  <script type="module" src="./js/dados.js"></script>
+</body>
+</html>

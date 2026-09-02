@@ -1,0 +1,300 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+:root {
+  --bg-primary: #050f0c;
+  --bg-secondary: #081c16;
+  --bg-card: rgba(10, 38, 28, 0.86);
+  --bg-input: #071a14;
+
+  --green-100: #dcfff0;
+  --green-300: #81f5be;
+  --green-400: #35e99a;
+  --green-500: #0dcc79;
+  --green-600: #07965c;
+
+  --cyan: #54ffc2;
+  --green: #28d17c;
+  --yellow: #ffc857;
+  --red: #ff5577;
+
+  --text-primary: #f1fff8;
+  --text-secondary: #91c2aa;
+  --text-muted: #63917c;
+
+  --border: rgba(89, 255, 173, 0.22);
+  --border-strong: rgba(0, 255, 157, 0.55);
+
+  --shadow-card:
+    0 20px 60px rgba(0, 0, 0, 0.35),
+    0 0 35px rgba(0, 204, 121, 0.1);
+
+  --radius-lg: 24px;
+  --radius-md: 14px;
+  --radius-sm: 9px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+
+  color: var(--text-primary);
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(13, 204, 121, 0.17),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(84, 255, 194, 0.1),
+      transparent 25%
+    ),
+    linear-gradient(135deg, #030c08 0%, #071d16 52%, #040d09 100%);
+
+  font-family: "Inter", sans-serif;
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+
+  content: "";
+
+  opacity: 0.45;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(rgba(54, 255, 161, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(54, 255, 161, 0.045) 1px, transparent 1px);
+
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+body::after {
+  position: fixed;
+  z-index: -1;
+  top: 10%;
+  right: -120px;
+
+  width: 280px;
+  height: 280px;
+
+  content: "";
+  pointer-events: none;
+
+  border: 1px solid rgba(84, 255, 194, 0.18);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(84, 255, 194, 0.035),
+    0 0 0 70px rgba(84, 255, 194, 0.025);
+
+  animation: pulseCircle 7s ease-in-out infinite;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  border: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.page-shell {
+  width: min(100% - 32px, 1180px);
+  margin: 0 auto;
+  padding: 40px 0 60px;
+}
+
+.glass-card {
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(18, 66, 47, 0.85),
+      rgba(6, 25, 18, 0.9)
+    );
+
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(18px);
+}
+
+.glass-card::before {
+  position: absolute;
+  top: 0;
+  left: 14%;
+
+  width: 72%;
+  height: 1px;
+
+  content: "";
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cyan),
+    transparent
+  );
+
+  opacity: 0.75;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 30px;
+
+  color: var(--green-300);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+
+  color: var(--cyan);
+  background: rgba(0, 220, 140, 0.12);
+  box-shadow: 0 0 18px rgba(0, 255, 157, 0.22);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+.subtitle {
+  max-width: 650px;
+  margin: 14px 0 0;
+
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.form-message {
+  display: none;
+
+  margin-top: 18px;
+  padding: 14px 16px;
+
+  border: 1px solid;
+  border-radius: var(--radius-sm);
+
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.form-message.visible {
+  display: block;
+}
+
+.form-message.success {
+  border-color: rgba(40, 209, 124, 0.5);
+  color: #9dffd0;
+  background: rgba(40, 209, 124, 0.11);
+}
+
+.form-message.error {
+  border-color: rgba(255, 85, 119, 0.5);
+  color: #ffb3c2;
+  background: rgba(255, 85, 119, 0.11);
+}
+
+.form-message.info {
+  border-color: rgba(53, 233, 154, 0.5);
+  color: var(--green-300);
+  background: rgba(53, 233, 154, 0.11);
+}
+
+@keyframes pulseCircle {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 768px) {
+  body::after {
+    width: 200px;
+    height: 200px;
+    right: -80px;
+  }
+
+  .page-shell {
+    padding: 30px 0 40px;
+  }
+
+  .brand {
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  }
+
+  .subtitle {
+    margin-top: 10px;
+    font-size: 0.95rem;
+  }
+}
