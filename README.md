@@ -213,6 +213,12 @@ export const supabase = createClient(
 
 A chave pública pode aparecer no frontend. A chave `service_role` nunca deve ser publicada no código, no GitHub ou no navegador.
 
+## Manter o projeto Supabase ativo
+
+O workflow do GitHub Actions em `.github/workflows/supabase-keepalive.yml` consulta a tabela `ia_reports` a cada quatro dias, usando a URL e a chave pública já configuradas em `js/supabase.js`. Ele também pode ser executado manualmente pela aba **Actions** do GitHub.
+
+Essa consulta periódica ajuda a evitar a pausa por inatividade, mas não impede indisponibilidades ou pausas aplicadas pelo Supabase por outros motivos.
+
 ---
 
 # 🧱 Criação da tabela de relatórios
