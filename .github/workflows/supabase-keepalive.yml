@@ -1,0 +1,42 @@
+name: Supabase keepalive
+
+on:
+  schedule:
+    - cron: "0 9 1,5,9,13,17,21,25,29 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Query Supabase
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SUPABASE_URL=$(sed -n 's/^const SUPABASE_URL = "\([^"]*\)";$/\1/p' js/supabase.js)
+          SUPABASE_ANON_KEY=$(sed -n 's/^const SUPABASE_ANON_KEY = "\([^"]*\)";$/\1/p' js/supabase.js)
+
+          if [[ -z "$SUPABASE_URL" || -z "$SUPABASE_ANON_KEY" ]]; then
+            echo "Could not read the Supabase URL or anon key from js/supabase.js." >&2
+            exit 1
+          fi
+
+          curl \
+            --fail \
+            --silent \
+            --show-error \
+            --retry 3 \
+            --retry-all-errors \
+            --max-time 30 \
+            --output /dev/null \
+            --write-out "Supabase database check: HTTP %{http_code}\n" \
+            "$SUPABASE_URL/rest/v1/ia_reports?select=id&limit=1" \
+            --header "apikey: $SUPABASE_ANON_KEY" \
+            --header "Authorization: Bearer $SUPABASE_ANON_KEY"
